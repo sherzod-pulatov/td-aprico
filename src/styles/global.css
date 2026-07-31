@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts (no third-party font CDN requests) */
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource/fraunces/latin-700.css";
+
+@theme {
+  /* Cream / off-white background scale */
+  --color-cream-50: #fffdf9;
+  --color-cream-100: #fbf6ec;
+  --color-cream-200: #f4ecd8;
+  --color-cream-300: #ecdfc0;
+
+  /* Deep green — primary brand accent */
+  --color-green-50: #eaf1ec;
+  --color-green-100: #d3e3d7;
+  --color-green-400: #4c7a5a;
+  --color-green-500: #3b6047;
+  --color-green-600: #2c4a38;
+  --color-green-700: #223b2b;
+  --color-green-800: #1a2e21;
+  --color-green-900: #142219;
+
+  /* Warm amber — secondary accent */
+  --color-amber-100: #fbe8c9;
+  --color-amber-400: #e3a857;
+  --color-amber-500: #d28f3d;
+  --color-amber-600: #b8752a;
+
+  /* Warm near-black for body text */
+  --color-ink-700: #3a3630;
+  --color-ink-900: #21201c;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-50 text-ink-900 font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-green-800;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  /* Consistent, visible focus states for keyboard navigation */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    @apply outline-none ring-2 ring-amber-500 ring-offset-2 ring-offset-cream-50;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-green-600 px-6 py-3 font-medium text-cream-50 transition-colors duration-200 hover:bg-green-700;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber-500 px-6 py-3 font-medium text-green-900 transition-colors duration-200 hover:bg-amber-400;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-green-600 px-6 py-3 font-medium text-green-700 transition-colors duration-200 hover:bg-green-50;
+  }
+
+  /* Scroll-reveal initial state; GSAP animates these into view (see src/scripts/scroll-reveal.ts) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

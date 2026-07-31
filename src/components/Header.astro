@@ -1,0 +1,62 @@
+---
+import MobileNav from '../islands/MobileNav';
+import { NAV_LINKS, SITE } from '../data/site';
+import { withBase } from '../utils/url';
+
+const currentPath = Astro.url.pathname.replace(new RegExp(`^${import.meta.env.BASE_URL}`), '/');
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/' || currentPath === '';
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="relative border-b border-green-600/10 bg-cream-50">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+    <a href={withBase('/')} class="flex items-center gap-2 font-display text-xl font-semibold text-green-800">
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-full bg-green-600 text-cream-50"
+        aria-hidden="true"
+      >
+        AL
+      </span>
+      Aprico Line
+    </a>
+
+    <nav aria-label="Primary" class="hidden md:block">
+      <ul class="flex items-center gap-8">
+        {
+          NAV_LINKS.map((link) => (
+            <li>
+              <a
+                href={withBase(link.href)}
+                class={`text-sm font-medium ${
+                  isActive(link.href) ? 'text-green-800' : 'text-ink-700 hover:text-green-700'
+                }`}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-4 text-sm text-ink-700 md:flex">
+      <a href={`tel:${SITE.phone.replace(/[^+\d]/g, '')}`} class="hover:text-green-700">
+        {SITE.phone}
+      </a>
+      <a href={`mailto:${SITE.email}`} class="hover:text-green-700">
+        {SITE.email}
+      </a>
+    </div>
+
+    <MobileNav
+      client:load
+      links={NAV_LINKS.map((link) => ({ ...link, href: withBase(link.href) }))}
+      phone={SITE.phone}
+      email={SITE.email}
+    />
+  </div>
+</header>

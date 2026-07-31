@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import { categories, getProductsByCategory } from '../../data/products';
+import { withBase } from '../../utils/url';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const items = getProductsByCategory(category.slug);
+---
+
+<Layout title={category.title} description={category.description}>
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <nav aria-label="Breadcrumb" class="reveal text-sm text-ink-700">
+      <a href={withBase('/catalog')} class="hover:text-green-700">Catalog</a>
+      <span aria-hidden="true"> / </span>
+      <span class="text-green-800">{category.title}</span>
+    </nav>
+
+    <div class="reveal mt-4 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <h1 class="text-3xl font-bold sm:text-4xl">{category.title}</h1>
+        <p class="mt-4 text-ink-700">{category.description}</p>
+      </div>
+      <DownloadButton href="/downloads/aprico-line-presentation.pdf" />
+    </div>
+
+    <div data-reveal-group class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((product) => <ProductCard product={product} />)}
+    </div>
+  </section>
+</Layout>

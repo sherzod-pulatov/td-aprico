@@ -1,0 +1,40 @@
+---
+import type { Category } from '../data/products';
+import { withBase } from '../utils/url';
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+---
+
+<a
+  href={withBase(`/catalog/${category.slug}`)}
+  class="reveal group block overflow-hidden rounded-2xl border border-green-600/10 bg-cream-100 shadow-sm transition-shadow hover:shadow-md"
+>
+  <div class="aspect-[16/9] overflow-hidden bg-cream-200">
+    <img
+      src={withBase(category.heroImage)}
+      alt={`${category.title} category placeholder`}
+      loading="lazy"
+      width="1200"
+      height="500"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+    />
+  </div>
+  <div class="p-5">
+    <h3 class="text-lg font-semibold text-green-800">{category.title}</h3>
+    <p class="mt-1 text-sm text-ink-700">{category.description}</p>
+    <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-amber-600">
+      View products
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+        <path
+          fill-rule="evenodd"
+          d="M3 10a.75.75 0 01.75-.75h10.638L11.29 6.155a.75.75 0 111.02-1.1l4.5 4.25a.75.75 0 010 1.09l-4.5 4.25a.75.75 0 11-1.02-1.1l3.098-2.845H3.75A.75.75 0 013 10z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </span>
+  </div>
+</a>

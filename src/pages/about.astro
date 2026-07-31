@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdvantageCard from '../components/AdvantageCard.astro';
+---
+
+<Layout title="About" description="About Aprico Line — wholesale nuts and dried fruit distributor.">
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <h1 class="text-3xl font-bold sm:text-4xl">About Aprico Line</h1>
+      <p class="mt-5 text-lg text-ink-700">
+        Aprico Line is a wholesale distributor of nuts, dried fruit, candied fruit and
+        fruit-nut mixes. We work with retailers, food manufacturers and regional
+        distributors to supply consistent, quality-checked product across four core
+        categories.
+      </p>
+      <p class="mt-4 text-ink-700">
+        Our mission is simple: make it easy for buyers to source dependable bulk nuts and
+        dried fruit, with clear specs, transparent pricing and reliable delivery — every
+        time.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-cream-100 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <h2 class="reveal text-2xl font-bold sm:text-3xl">Our advantages</h2>
+      <div data-reveal-group class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <AdvantageCard
+          icon="quality"
+          title="Consistent quality"
+          description="Every lot is checked for size, moisture and appearance before it ships, so every delivery matches the last."
+        />
+        <AdvantageCard
+          icon="logistics"
+          title="Reliable logistics"
+          description="Established supply routes and bulk packing options keep lead times predictable, even at volume."
+        />
+        <AdvantageCard
+          icon="pricing"
+          title="Transparent pricing"
+          description="Clear, volume-based pricing with no hidden fees — quotes reflect exactly what you'll pay."
+        />
+        <AdvantageCard
+          icon="support"
+          title="Dedicated support"
+          description="A single point of contact for orders, specs and documentation from first inquiry to delivery."
+        />
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,31 @@
+---
+import { withBase } from '../utils/url';
+
+interface Props {
+  href: string;
+  label?: string;
+  class?: string;
+}
+
+const { href, label = 'Download presentation', class: className = '' } = Astro.props;
+---
+
+<a href={withBase(href)} download class={`btn-secondary ${className}`}>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 20 20"
+    fill="currentColor"
+    class="h-5 w-5"
+    aria-hidden="true"
+  >
+    <path
+      d="M10 12.5a.75.75 0 00.75-.75V4a.75.75 0 00-1.5 0v7.75c0 .414.336.75.75.75z"
+    ></path>
+    <path
+      d="M5.22 9.22a.75.75 0 011.06 0L10 12.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 10.28a.75.75 0 010-1.06z"
+    ></path>
+    <path d="M4 15a.75.75 0 01.75.75v.5c0 .414.336.75.75.75h9a.75.75 0 00.75-.75v-.5a.75.75 0 011.5 0v.5A2.25 2.25 0 0114.5 18.5h-9A2.25 2.25 0 013.25 16.25v-.5A.75.75 0 014 15z"
+    ></path>
+  </svg>
+  {label}
+</a>

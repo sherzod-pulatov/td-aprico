@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import { categories } from '../../data/products';
+---
+
+<Layout title="Catalog" description="Browse Aprico Line's wholesale catalog: nuts, dried fruit, candied fruit and fruit-nut mixes.">
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <h1 class="text-3xl font-bold sm:text-4xl">Catalog</h1>
+      <p class="mt-4 text-ink-700">
+        Explore our four core product categories. Each category page lists the products
+        we currently stock, along with country of origin.
+      </p>
+    </div>
+
+    <div data-reveal-group class="mt-10 grid gap-6 sm:grid-cols-2">
+      {categories.map((category) => <CategoryCard category={category} />)}
+    </div>
+  </section>
+</Layout>

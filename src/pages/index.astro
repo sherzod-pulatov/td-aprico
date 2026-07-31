@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdvantageCard from '../components/AdvantageCard.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import { withBase } from '../utils/url';
+---
+
+<Layout title="Home" description="Aprico Line — wholesale nuts, dried fruit, candied fruit and fruit-nut mixes, sourced globally.">
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <h1 class="text-4xl font-bold leading-tight sm:text-5xl">
+        Wholesale nuts &amp; dried fruit, sourced with care.
+      </h1>
+      <p class="mt-5 text-lg text-ink-700">
+        Aprico Line supplies retailers, manufacturers and distributors with consistent,
+        quality-checked nuts, dried fruit, candied fruit and custom fruit-nut mixes —
+        sourced from trusted growing regions around the world.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href={withBase('/catalog')} class="btn-primary">Browse the catalog</a>
+        <DownloadButton href="/downloads/aprico-line-presentation.pdf" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream-100 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <h2 class="reveal text-2xl font-bold sm:text-3xl">Why work with us</h2>
+      <div data-reveal-group class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <AdvantageCard
+          icon="quality"
+          title="Consistent quality"
+          description="Every lot is checked for size, moisture and appearance before it ships, so every delivery matches the last."
+        />
+        <AdvantageCard
+          icon="logistics"
+          title="Reliable logistics"
+          description="Established supply routes and bulk packing options keep lead times predictable, even at volume."
+        />
+        <AdvantageCard
+          icon="pricing"
+          title="Transparent pricing"
+          description="Clear, volume-based pricing with no hidden fees — quotes reflect exactly what you'll pay."
+        />
+        <AdvantageCard
+          icon="support"
+          title="Dedicated support"
+          description="A single point of contact for orders, specs and documentation from first inquiry to delivery."
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="reveal grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">About Aprico Line</h2>
+        <p class="mt-4 text-ink-700">
+          We are a wholesale distributor of nuts, dried fruit, candied fruit and fruit-nut
+          mixes, connecting growers and processors with retailers and manufacturers. Our
+          catalog is built around four core categories, each stocked with a curated range
+          of origins and grades to fit different applications — from retail packing to
+          food manufacturing.
+        </p>
+        <a href={withBase('/about')} class="btn-outline mt-6 inline-flex">Learn more about us</a>
+      </div>
+      <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-cream-200">
+        <img
+          src={withBase('/products/categories/mixes.svg')}
+          alt="Assortment of nuts and dried fruit placeholder image"
+          loading="lazy"
+          width="1200"
+          height="500"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    </div>
+  </section>
+</Layout>

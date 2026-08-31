@@ -1,0 +1,10 @@
+{
+  "description": "Provides detailed information on dried fruits, showcasing product catalogs and company insights with a modern, user-friendly design for curious consumers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=Outfit:wght@300;400;500;600&display=swap');
+
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+:root {
+  /* Four-color system: Red · Green · White · Yellowish */
+  --background: #FFFDF4;         /* warm white — primary page ground */
+  --foreground: #18100A;         /* near-black espresso for text */
+  --card: #F5EDCC;               /* warm yellow-cream card surface */
+  --card-foreground: #18100A;
+  --primary: #C41230;            /* company red */
+  --primary-foreground: #FFFFFF;
+  --secondary: #2A5C28;          /* forest green */
+  --secondary-foreground: #FFFFFF;
+  --muted: #EDF5EB;              /* very light green tint */
+  --muted-foreground: #3B5438;   /* readable dark green for labels */
+  --accent: #D4A820;             /* warm golden yellow */
+  --accent-foreground: #18100A;
+  --border: #A8C4A4;             /* soft green-tinted border */
+  --ring: #C41230;
+  --radius: 1px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: 'Fraunces', serif; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb { background: var(--secondary); opacity: 0.4; border-radius: 3px; }
+
+/* Animations */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

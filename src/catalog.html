@@ -42,41 +42,103 @@
   </div>
 
   <!-- ================= MAIN ================= -->
-  <main style="padding-top:60px">
+<main style="padding-top:60px">
 
-    <div class="px-6 md:px-12 py-16 md:py-20" style="border-bottom:1px solid var(--border);background:#FFFFFF">
-      <div class="flex items-center gap-3 mb-5">
-        <span class="h-px w-12" style="background:var(--primary)"></span>
-        <p class="text-[10px] tracking-[0.22em] uppercase" style="color:var(--secondary);letter-spacing:0.22em">Продуктовый каталог</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-[1.3fr_0.7fr] gap-8 items-end">
-        <h1 class="font-display leading-[0.9]" style="font-size:clamp(2.3rem, 6vw, 5.3rem);font-weight:300;color:var(--foreground);letter-spacing:-0.04em">
-          Продукция для бизнеса
-        </h1>
-        <p class="text-base leading-relaxed max-w-md justify-self-end" style="color:var(--muted-foreground);font-weight:300">
-          Более <em class="font-display" style="color:var(--primary)">60 наименований</em> орехов, сухофруктов, цукатов и фруктово-ореховых смесей. Продукция проходит тщательный отбор и контроль качества.
-        </p>
-      </div>
-
-      <div id="catalog-filters" class="mt-12 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-        <!-- rendered by catalog.js -->
-      </div>
-
-      <div id="catalog-info-bar" class="mt-5 flex items-center gap-4 py-2.5 px-4">
-        <!-- rendered by catalog.js -->
-      </div>
+  <div class="px-6 md:px-12 py-16 md:py-20" style="border-bottom:1px solid var(--border);background:#FFFFFF">
+    <div class="flex items-center gap-3 mb-5">
+      <span class="h-px w-12" style="background:var(--primary)"></span>
+      <p class="text-[10px] tracking-[0.22em] uppercase" style="color:var(--secondary);letter-spacing:0.22em">Продуктовый каталог</p>
     </div>
 
-    <div class="px-6 md:px-12 py-12" style="background:var(--background)">
-      <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px" style="background:var(--border)">
-        <!-- rendered by catalog.js -->
-      </div>
-
-      <p id="catalog-count" class="mt-8 text-xs" style="color:var(--muted-foreground);letter-spacing:0.08em"></p>
+    <div class="grid grid-cols-1 md:grid-cols-[1.3fr_0.7fr] gap-8 items-end mb-10">
+      <h1 class="font-display leading-[0.9]" style="font-size:clamp(2.3rem, 6vw, 5.3rem);font-weight:300;color:var(--foreground);letter-spacing:-0.04em">
+        Продукция для бизнеса
+      </h1>
+      <p class="text-base leading-relaxed max-w-md justify-self-end" style="color:var(--muted-foreground);font-weight:300">
+        Более <em class="font-display" style="color:var(--primary)">60 наименований</em> орехов, сухофруктов, цукатов и фруктово-ореховых смесей. Продукция проходит тщательный отбор и контроль качества.
+      </p>
     </div>
 
-  </main>
+    <!-- Category Tiles (Interactive Filters) -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-px" style="background:var(--border)">
+      <a href="javascript:void(0)" data-cat="Орехи" class="cat-tile group relative overflow-hidden text-left block transition-opacity duration-300">
+        <img src="images/orexi.png" alt="Орехи" class="absolute inset-0 w-full h-full object-cover">
+        <div class="relative p-8 flex flex-col justify-between h-full" style="min-height:260px">
+          <span class="font-display text-5xl" style="color:#2A5C28;font-weight:300;line-height:1;opacity:.25">01</span>
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-2.5 h-2.5 inline-block" style="background:#2A5C28"></span>
+              <h3 class="font-display text-2xl" style="color:var(--foreground);font-weight:400">Орехи</h3>
+            </div>
+            <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);font-weight:300">Миндаль, кешью, фундук и другие орехи высшего сорта.</p>
+            <p class="cat-tile-cta mt-4 text-xs tracking-widest uppercase" style="color:var(--secondary);font-size:10px;letter-spacing:0.18em">Смотреть →</p>
+          </div>
+        </div>
+        <div class="cat-tile-bar absolute bottom-0 left-0 right-0 h-1" style="background:#2A5C28"></div>
+      </a>
+
+      <a href="javascript:void(0)" data-cat="Сухофрукты" class="cat-tile group relative overflow-hidden text-left block transition-opacity duration-300">
+        <img src="images/suxofruits.png" alt="Сухофрукты" class="absolute inset-0 w-full h-full object-cover">
+        <div class="relative p-8 flex flex-col justify-between h-full" style="min-height:260px">
+          <span class="font-display text-5xl" style="color:#C41230;font-weight:300;line-height:1;opacity:.25">02</span>
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-2.5 h-2.5 inline-block" style="background:#C41230"></span>
+              <h3 class="font-display text-2xl" style="color:var(--foreground);font-weight:400">Сухофрукты</h3>
+            </div>
+            <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);font-weight:300">Курага, чернослив и изюм без лишних добавок и обработок.</p>
+            <p class="cat-tile-cta mt-4 text-xs tracking-widest uppercase" style="color:var(--secondary);font-size:10px;letter-spacing:0.18em">Смотреть →</p>
+          </div>
+        </div>
+        <div class="cat-tile-bar absolute bottom-0 left-0 right-0 h-1" style="background:#C41230"></div>
+      </a>
+
+      <a href="javascript:void(0)" data-cat="Цукаты" class="cat-tile group relative overflow-hidden text-left block transition-opacity duration-300">
+        <img src="images/suka_ti.png" alt="Цукаты" class="absolute inset-0 w-full h-full object-cover">
+        <div class="relative p-8 flex flex-col justify-between h-full" style="min-height:260px">
+          <span class="font-display text-5xl" style="color:#D4A820;font-weight:300;line-height:1;opacity:.25">03</span>
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-2.5 h-2.5 inline-block" style="background:#D4A820"></span>
+              <h3 class="font-display text-2xl" style="color:var(--foreground);font-weight:400">Цукаты</h3>
+            </div>
+            <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);font-weight:300">Сладкие цукаты из фруктов для кондитерского и пищевого производства.</p>
+            <p class="cat-tile-cta mt-4 text-xs tracking-widest uppercase" style="color:var(--secondary);font-size:10px;letter-spacing:0.18em">Смотреть →</p>
+          </div>
+        </div>
+        <div class="cat-tile-bar absolute bottom-0 left-0 right-0 h-1" style="background:#D4A820"></div>
+      </a>
+
+      <a href="javascript:void(0)" data-cat="Фруктово-ореховые смеси" class="cat-tile group relative overflow-hidden text-left block transition-opacity duration-300">
+        <img src="images/frukt_orex_smes.png" alt="Фруктово-ореховые смеси" class="absolute inset-0 w-full h-full object-cover">
+        <div class="relative p-8 flex flex-col justify-between h-full" style="min-height:260px">
+          <span class="font-display text-5xl" style="color:#A71C2B;font-weight:300;line-height:1;opacity:.25">04</span>
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-2.5 h-2.5 inline-block" style="background:#A71C2B"></span>
+              <h3 class="font-display text-2xl" style="color:var(--foreground);font-weight:400">Фруктово-ореховые смеси</h3>
+            </div>
+            <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);font-weight:300">Готовые ассорти для перекуса, питания и премиальной фасовки.</p>
+            <p class="cat-tile-cta mt-4 text-xs tracking-widest uppercase" style="color:var(--secondary);font-size:10px;letter-spacing:0.18em">Смотреть →</p>
+          </div>
+        </div>
+        <div class="cat-tile-bar absolute bottom-0 left-0 right-0 h-1" style="background:#A71C2B"></div>
+      </a>
+    </div>
+
+    <!-- <div id="catalog-info-bar" class="mt-8 flex items-center justify-between py-3 px-5 transition-all">
+    </div> -->
+  </div>
+
+  <div class="px-6 md:px-12 py-12" style="background:var(--background)">
+    <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-px" style="background:var(--border)">
+      <!-- rendered by catalog.js -->
+    </div>
+
+    <p id="catalog-count" class="mt-8 text-xs" style="color:var(--muted-foreground);letter-spacing:0.08em"></p>
+  </div>
+
+</main>
 
   <!-- ================= FOOTER ================= -->
   <footer style="background:var(--secondary)">
@@ -103,6 +165,7 @@
   </footer>
 
   <script src="js/nav.js"></script>
+  <script src="js/data/products.js"></script>
   <script src="js/catalog.js"></script>
 </body>
 </html>

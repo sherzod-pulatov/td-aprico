@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О компании — Априко Лайн</title>
+<meta name="description" content="Торговый дом Априко Лайн — стабильные поставки натуральных продуктов, 25+ лет опыта, контроль качества на каждом этапе.">
+<link rel="icon" href="images/logo.png" type="image/png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen" style="background:var(--background)">
+
+  <!-- ================= HEADER ================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 md:px-10" style="height:74px;background:transparent">
+    <div class="flex items-center justify-start min-w-0 pl-2">
+      <a href="index.html" class="flex items-center gap-3 transition-opacity hover:opacity-75" aria-label="Априко Лайн — на главную">
+        <img src="images/logo.png" alt="Априко Лайн" style="width:118px;height:40px;object-fit:contain;display:block;filter:drop-shadow(0 6px 12px rgba(42,92,40,0.12))">
+      </a>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-2 px-2 py-1.5">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="catalog.html" class="nav-link">Каталог</a>
+      <a href="about.html" class="nav-link is-active">О компании</a>
+      <a href="contact.html" class="nav-link">Контакты</a>
+    </nav>
+
+    <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Меню" aria-expanded="false">
+      <span class="burger-bar"></span>
+      <span class="burger-bar"></span>
+      <span class="burger-bar"></span>
+    </button>
+  </header>
+
+  <!-- ================= MOBILE MENU ================= -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 md:hidden" style="background:var(--secondary);padding-top:60px">
+    <a href="index.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:#FFFFFF;font-style:italic">Главная</a>
+    <a href="catalog.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:#FFFFFF;font-style:italic">Каталог</a>
+    <a href="about.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:var(--accent);font-style:italic">О компании</a>
+    <a href="contact.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:#FFFFFF;font-style:italic">Контакты</a>
+  </div>
+
+  <!-- ================= MAIN ================= -->
+  <main style="padding-top:60px">
+
+    <section class="px-6 md:px-12 py-20 md:py-28" style="background:#FFFFFF;border-bottom:1px solid var(--border)">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="h-px w-12" style="background:var(--primary)"></span>
+        <p class="text-[10px] tracking-[0.22em] uppercase" style="color:var(--secondary);letter-spacing:0.22em">О компании</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-7">
+          <h1 class="font-display leading-[0.9]" style="font-size:clamp(2.3rem, 6vw, 5.5rem);font-weight:300;color:var(--foreground);letter-spacing:-0.04em">
+            Стабильные поставки
+            <span style="display:block;color:var(--primary)">натуральных продуктов</span>
+          </h1>
+        </div>
+        <div class="md:col-span-5 pt-2">
+          <p class="text-base leading-loose" style="color:var(--muted-foreground);font-weight:300">
+            Компания "Торговый дом Априко Лайн" стремится к долгосрочному партнерству, позволяющему расширять и укреплять сотрудничество в условиях взаимной заинтересованности и экономической эффективности.
+          </p>
+          <p class="text-base leading-loose mt-4" style="color:var(--muted-foreground);font-weight:300">
+            Мы ведём тщательный отбор сырья, контролируем соблюдение международных стандартов на всех стадиях закупки и поставки. Клиенты компании обеспечиваются полным пакетом документов, сертификатами качества и соответствия.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal grid grid-cols-1 md:grid-cols-2" style="min-height:60vh">
+      <div class="relative" style="background:var(--muted);min-height:380px">
+        <img src="https://images.unsplash.com/photo-1648288718348-4b6d53755716?w=700&h=900&fit=crop&auto=format" alt="Ассортимент Априко Лайн" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute top-0 left-0 bottom-0 w-1.5" style="background:var(--accent)"></div>
+      </div>
+      <div class="flex flex-col justify-center px-10 md:px-16 py-16" style="background:var(--secondary)">
+        <p class="font-display leading-snug" style="font-size:clamp(1.5rem, 3.5vw, 2.6rem);color:#FFFFFF;font-weight:300;font-style:italic">
+          "Надёжное сотрудничество и стабильное качество — основа нашего дела."
+        </p>
+        <p class="mt-5 text-sm" style="color:rgba(255,255,255,0.55);font-weight:300">— Торговый дом Априко Лайн</p>
+
+        <div class="mt-10 pt-10 grid grid-cols-2 gap-6" style="border-top:1px solid rgba(255,255,255,0.15)">
+          <div><p class="font-display text-2xl" style="color:var(--accent);font-weight:400">25+</p><p class="text-xs mt-1" style="color:rgba(255,255,255,0.5);letter-spacing:0.06em">лет опыта</p></div>
+          <div><p class="font-display text-2xl" style="color:var(--accent);font-weight:400">60+</p><p class="text-xs mt-1" style="color:rgba(255,255,255,0.5);letter-spacing:0.06em">наименований</p></div>
+          <div><p class="font-display text-2xl" style="color:var(--accent);font-weight:400">15</p><p class="text-xs mt-1" style="color:rgba(255,255,255,0.5);letter-spacing:0.06em">стран поставок</p></div>
+          <div><p class="font-display text-2xl" style="color:var(--accent);font-weight:400">100%</p><p class="text-xs mt-1" style="color:rgba(255,255,255,0.5);letter-spacing:0.06em">контроль качества</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-6 md:px-12 py-20 md:py-28" style="background:#FFFFFF">
+      <p class="text-xs tracking-[0.28em] uppercase mb-16" style="color:var(--secondary);font-weight:500;letter-spacing:0.28em">Почему выбирают нас</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="flex items-start gap-4 p-5" style="background:var(--card);border:1px solid var(--border)">
+          <span class="font-display" style="color:var(--primary);font-size:2rem;line-height:1">1</span>
+          <p class="text-base leading-relaxed" style="color:var(--muted-foreground);font-weight:300">Стабильно высокое качество нашей продукции, контроль на стадиях закупки и поставки</p>
+        </div>
+        <div class="flex items-start gap-4 p-5" style="background:var(--card);border:1px solid var(--border)">
+          <span class="font-display" style="color:var(--primary);font-size:2rem;line-height:1">2</span>
+          <p class="text-base leading-relaxed" style="color:var(--muted-foreground);font-weight:300">Широкий ассортимент как хорошо известных, так и экзотических орехов и сухофруктов</p>
+        </div>
+        <div class="flex items-start gap-4 p-5" style="background:var(--card);border:1px solid var(--border)">
+          <span class="font-display" style="color:var(--primary);font-size:2rem;line-height:1">3</span>
+          <p class="text-base leading-relaxed" style="color:var(--muted-foreground);font-weight:300">Гибкий подход к запросам партнеров и высокий уровень сервиса</p>
+        </div>
+        <div class="flex items-start gap-4 p-5" style="background:var(--card);border:1px solid var(--border)">
+          <span class="font-display" style="color:var(--primary);font-size:2rem;line-height:1">4</span>
+          <p class="text-base leading-relaxed" style="color:var(--muted-foreground);font-weight:300">Производство продукции под собственными торговыми марками</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-6 md:px-12 py-20 md:py-28" style="background:var(--card)">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-xs tracking-[0.28em] uppercase mb-6" style="color:var(--secondary);font-weight:500;letter-spacing:0.28em">Наши принципы</p>
+          <ul class="space-y-4 text-base leading-relaxed" style="color:var(--muted-foreground);font-weight:300">
+            <li>• к долгосрочному партнерству</li>
+            <li>• позволяющему расширять и укреплять сотрудничество</li>
+            <li>• обеспечивающему взаимную заинтересованность и экономическую эффективность</li>
+            <li>• с ответственным и надёжным выполнением обязательств</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl p-8" style="background:#FFFFFF;border:1px solid var(--border)">
+          <p class="text-xs tracking-[0.22em] uppercase mb-5" style="color:var(--muted-foreground)">Наш подход</p>
+          <p class="font-display text-2xl mb-4" style="color:var(--foreground);font-weight:300">Надёжность и прозрачность</p>
+          <p class="text-sm leading-relaxed" style="color:var(--muted-foreground);font-weight:300">
+            Мы внимательно контролируем качество, отслеживаем сроки поставок и обеспечиваем понятный и удобный сервис для каждого клиента.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative" style="height:380px;background:var(--muted)">
+      <img src="https://images.unsplash.com/photo-1595412017587-b7f3117dff54?w=900&h=500&fit=crop&auto=format" alt="Натуральный миндаль — символ качества Априко Лайн" class="w-full h-full object-cover" style="opacity:.8">
+      <div class="absolute inset-0 flex flex-col justify-end p-8 md:p-16" style="background:linear-gradient(to top, rgba(24,12,4,0.75) 0%, transparent 55%)">
+        <p class="font-display text-xl md:text-3xl" style="color:#FFFFFF;font-weight:300;font-style:italic">Из рук фермера — к вашему столу.</p>
+        <p class="text-xs mt-2" style="color:rgba(255,255,255,0.5);letter-spacing:0.1em">Априко Лайн · tdaprico.ru</p>
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 h-1" style="background:var(--primary)"></div>
+      <div class="absolute top-0 left-0 right-0 h-1" style="background:var(--accent)"></div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer style="background:var(--secondary)">
+    <div style="height:4px;background:var(--accent)"></div>
+    <div class="px-5 md:px-10 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <p class="font-display text-2xl" style="color:#FFFFFF;font-weight:300;font-style:italic">Априко Лайн</p>
+        <p class="text-xs mt-2" style="color:rgba(255,255,255,0.55);letter-spacing:0.08em">Сухофрукты и орехи высшего качества</p>
+        <div class="mt-4 w-8 h-px" style="background:var(--primary)"></div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <p class="text-xs mb-2" style="color:rgba(255,255,255,0.4);letter-spacing:0.18em;text-transform:uppercase">Навигация</p>
+        <a href="index.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">Главная</a>
+        <a href="catalog.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">Каталог</a>
+        <a href="about.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">О компании</a>
+        <a href="contact.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">Контакты</a>
+      </div>
+      <div>
+        <p class="text-xs mb-2" style="color:rgba(255,255,255,0.4);letter-spacing:0.18em;text-transform:uppercase">Контакты</p>
+        <p class="text-sm" style="color:rgba(255,255,255,0.8)">Поставки и консультации по ассортименту</p>
+        <p class="text-xs mt-6" style="color:rgba(255,255,255,0.3)">© 2026 Априко Лайн.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

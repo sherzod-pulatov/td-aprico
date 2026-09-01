@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — Априко Лайн</title>
+<meta name="description" content="Свяжитесь с Априко Лайн для оптовых поставок, партнерства и консультаций по ассортименту.">
+<link rel="icon" href="images/logo.png" type="image/png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen" style="background:var(--background)">
+
+  <!-- ================= HEADER ================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 md:px-10" style="height:74px;background:transparent">
+    <div class="flex items-center justify-start min-w-0 pl-2">
+      <a href="index.html" class="flex items-center gap-3 transition-opacity hover:opacity-75" aria-label="Априко Лайн — на главную">
+        <img src="images/logo.png" alt="Априко Лайн" style="width:118px;height:40px;object-fit:contain;display:block;filter:drop-shadow(0 6px 12px rgba(42,92,40,0.12))">
+      </a>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-2 px-2 py-1.5">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="catalog.html" class="nav-link">Каталог</a>
+      <a href="about.html" class="nav-link">О компании</a>
+      <a href="contact.html" class="nav-link is-active">Контакты</a>
+    </nav>
+
+    <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Меню" aria-expanded="false">
+      <span class="burger-bar"></span>
+      <span class="burger-bar"></span>
+      <span class="burger-bar"></span>
+    </button>
+  </header>
+
+  <!-- ================= MOBILE MENU ================= -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 md:hidden" style="background:var(--secondary);padding-top:60px">
+    <a href="index.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:#FFFFFF;font-style:italic">Главная</a>
+    <a href="catalog.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:#FFFFFF;font-style:italic">Каталог</a>
+    <a href="about.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:#FFFFFF;font-style:italic">О компании</a>
+    <a href="contact.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:var(--accent);font-style:italic">Контакты</a>
+  </div>
+
+  <!-- ================= MAIN ================= -->
+  <main style="padding-top:60px">
+
+    <section class="px-6 md:px-12 py-20 md:py-28" style="background:#FFFFFF;border-bottom:1px solid var(--border)">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="h-px w-12" style="background:var(--primary)"></span>
+        <p class="text-[10px] tracking-[0.22em] uppercase" style="color:var(--secondary);letter-spacing:0.22em">Контакты</p>
+      </div>
+
+      <h1 class="font-display leading-[0.9]" style="font-size:clamp(2.5rem, 6vw, 5.2rem);font-weight:300;color:var(--foreground);letter-spacing:-0.04em">
+        Мы всегда на<br>
+        <em style="color:var(--primary);font-style:italic">связи</em>
+      </h1>
+      <p class="mt-6 max-w-lg text-base leading-loose" style="color:var(--muted-foreground);font-weight:300">
+        Для оптовых поставок, партнерства и консультаций по ассортименту свяжитесь с нами — мы готовы подобрать решение под ваш бизнес.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="social-link">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full text-white" style="background:#2A9BF6">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.87 6.9-1.74 8.16c-.13.58-.47.72-.96.45L10.8 16.2l-1.38 1.33c-.15.15-.28.28-.57.28l.2-2.92 5.3-4.78c.23-.2-.05-.31-.35-.11L8.3 13.9l-2.82-.88c-.61-.19-.62-.61.13-.9l10.97-4.23c.52-.19.97.12.8.9Z"/></svg>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.18em]" style="color:var(--secondary);letter-spacing:0.18em">Telegram</span>
+        </a>
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="social-link">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full text-white" style="background:#25D366">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"><path d="M12.04 2a9.98 9.98 0 0 0-8.64 15.15L2 22l5.02-1.32A9.96 9.96 0 1 0 12.04 2Zm5.62 13.98c-.24.67-1.38 1.23-1.9 1.31-.49.08-1.1.12-3.54-.76-3-.93-4.93-3.39-5.08-3.55-.15-.17-1.22-1.62-1.22-3.09 0-1.47.78-2.19 1.05-2.49.27-.3.58-.37.78-.37h.56c.18 0 .42.01.64.49.28.6.96 2.09 1.04 2.24.08.15.14.33.02.53-.12.2-.18.32-.36.5-.17.17-.35.4-.5.54-.17.17-.35.35-.15.69.2.34.9 1.48 1.94 2.39 1.34 1.2 2.48 1.56 2.82 1.74.35.18.55.15.75-.1.2-.24.86-1 1.09-1.35.23-.35.46-.29.79-.17l2.26 1.06c.32.15.54.23.62.36.08.13.08.76-.16 1.43Z"/></svg>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.18em]" style="color:var(--secondary);letter-spacing:0.18em">WhatsApp</span>
+        </a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full text-white" style="background:#E1306C">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5Zm5-3.25a1.25 1.25 0 1 1-1.25 1.25A1.25 1.25 0 0 1 17 6.25Z"/></svg>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.18em]" style="color:var(--secondary);letter-spacing:0.18em">Instagram</span>
+        </a>
+        <a href="mailto:sales@tdaprico.ru" class="social-link">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full text-white" style="background:#C41230">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Zm2.3.5 5.7 4.7 5.7-4.7H6.3Zm11.2 1.2-5.13 4.22a1.5 1.5 0 0 1-1.74 0L6.5 8.2v9.3h11v-9.3Z"/></svg>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.18em]" style="color:var(--secondary);letter-spacing:0.18em">Написать</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="w-full bg-muted border-t border-border">
+      <div class="p-6 md:p-12">
+        <p class="text-[10px] tracking-[0.22em] uppercase text-secondary mb-2">Интерактивная карта</p>
+        <h2 class="font-display text-2xl font-light text-foreground mb-6">Наше местоположение</h2>
+        <div class="w-full h-[400px] rounded-2xl overflow-hidden border border-border shadow-inner">
+          <iframe 
+            src="https://yandex.ru/map-widget/v1/?ll=30.386781%2C59.888266&z=16&pt=30.386781,59.888266,pm2rdm" 
+            width="100%" 
+            height="100%" 
+            frameborder="0" 
+            allowfullscreen="true" 
+            style="position:relative;">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-12" style="min-height:60vh">
+      <div class="md:col-span-4 px-6 md:px-10 py-14 flex flex-col justify-between" style="background:var(--secondary)">
+        <div class="flex flex-col gap-10">
+          <div>
+            <p style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:4px">Компания</p>
+            <p class="text-sm leading-relaxed" style="color:#FFFFFF;font-weight:300">ООО ТД "Априко Лайн"</p>
+            <p class="text-sm leading-relaxed" style="color:#FFFFFF;font-weight:300">Фактический адрес: 192102, Санкт-Петербург, ул. Салова, д. 56, лит О</p>
+          </div>
+          <div>
+            <p style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:4px">Телефон</p>
+            <p class="text-sm leading-relaxed" style="color:#FFFFFF;font-weight:300">8 (800) 500-62-86</p>
+            <p class="text-sm leading-relaxed" style="color:#FFFFFF;font-weight:300">Пн–Пт, 9:00–18:00</p>
+          </div>
+          <div>
+            <p style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:4px">E-mail</p>
+            <p class="text-sm leading-relaxed" style="color:#FFFFFF;font-weight:300">sales@tdaprico.ru</p>
+          </div>
+          <div>
+            <p style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:4px">Банковские реквизиты</p>
+            <p class="text-sm leading-relaxed" style="color:#FFFFFF;font-weight:300">р/с 40702810832390000143</p>
+            <p class="text-sm leading-relaxed" style="color:#FFFFFF;font-weight:300">Филиал «Санкт-Петербургский» АО «Альфа-Банк»</p>
+            <p class="text-sm leading-relaxed" style="color:#FFFFFF;font-weight:300">К/с 30101810600000000786</p>
+            <p class="text-sm leading-relaxed" style="color:#FFFFFF;font-weight:300">БИК 044030786</p>
+          </div>
+        </div>
+        <!-- A location map goes here — intentionally left out of this MVP pass. -->
+      </div>
+
+      <div class="md:col-span-8 px-6 md:px-14 py-14" style="background:#FFFFFF">
+
+        <!-- TODO: point this form at a real endpoint (e.g. https://formspree.io/f/YOUR_ID)
+             by setting action="..." method="POST" on the <form> below, and remove
+             the preventDefault() in assets/js/contact.js so it submits normally. -->
+        <div id="contact-form-wrapper">
+          <form id="contact-form" class="flex flex-col gap-10 max-w-xl">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-10">
+              <div>
+                <label for="name" class="field-label">Ваше имя</label>
+                <input id="name" name="name" type="text" required placeholder="Иван Иванов" class="field-input">
+              </div>
+              <div>
+                <label for="email" class="field-label">Электронная почта</label>
+                <input id="email" name="email" type="email" required placeholder="ivan@example.ru" class="field-input">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-10">
+              <div>
+                <label for="phone" class="field-label">Телефон (необязательно)</label>
+                <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" class="field-input">
+              </div>
+              <div>
+                <label for="subject" class="field-label">Тема</label>
+                <select id="subject" name="subject" required class="field-input">
+                  <option value="" disabled selected>Выберите тему</option>
+                  <option value="Общий вопрос">Общий вопрос</option>
+                  <option value="Оптовая закупка">Оптовая закупка</option>
+                  <option value="Партнёрство / дистрибуция">Партнёрство / дистрибуция</option>
+                  <option value="Информация о продукте">Информация о продукте</option>
+                  <option value="Пресса и СМИ">Пресса и СМИ</option>
+                  <option value="Рекламация / возврат">Рекламация / возврат</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="field-label">Сообщение</label>
+              <textarea id="message" name="message" required rows="5" placeholder="Расскажите, чем мы можем помочь..." class="field-input"></textarea>
+            </div>
+
+            <div class="flex items-center gap-6">
+              <button type="submit" class="px-10 py-4 text-xs tracking-widest uppercase transition-opacity hover:opacity-85" style="background:var(--primary);color:#FFFFFF;letter-spacing:0.18em;font-size:11px">
+                Отправить
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="contact-sent-wrapper" class="flex-col justify-center h-full" style="display:none;min-height:400px">
+          <div class="w-12 h-1 mb-8" style="background:var(--primary)"></div>
+          <p class="font-display text-4xl md:text-5xl" style="color:var(--foreground);font-weight:300;font-style:italic">Сообщение отправлено.</p>
+          <p class="mt-5 text-base" style="color:var(--muted-foreground);font-weight:300">Спасибо, <span id="contact-sent-name">друг</span>. Мы скоро свяжемся с вами.</p>
+          <button id="contact-reset" type="button" class="mt-10 self-start text-xs tracking-widest uppercase pb-1 transition-opacity hover:opacity-60" style="color:var(--secondary);border-bottom:1px solid var(--secondary);font-size:11px;letter-spacing:0.18em">
+            Отправить ещё
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="px-6 md:px-12 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" style="background:var(--primary)">
+      <p class="font-display text-xl" style="color:#FFFFFF;font-weight:300;font-style:italic">Априко Лайн · оптовые поставки</p>
+      <p class="text-xs tracking-wide" style="color:rgba(255,255,255,0.55);letter-spacing:0.1em">Санкт-Петербург · tdaprico.ru</p>
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer style="background:var(--secondary)">
+    <div style="height:4px;background:var(--accent)"></div>
+    <div class="px-5 md:px-10 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <p class="font-display text-2xl" style="color:#FFFFFF;font-weight:300;font-style:italic">Априко Лайн</p>
+        <p class="text-xs mt-2" style="color:rgba(255,255,255,0.55);letter-spacing:0.08em">Сухофрукты и орехи высшего качества</p>
+        <div class="mt-4 w-8 h-px" style="background:var(--primary)"></div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <p class="text-xs mb-2" style="color:rgba(255,255,255,0.4);letter-spacing:0.18em;text-transform:uppercase">Навигация</p>
+        <a href="index.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">Главная</a>
+        <a href="catalog.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">Каталог</a>
+        <a href="about.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">О компании</a>
+        <a href="contact.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">Контакты</a>
+      </div>
+      <div>
+        <p class="text-xs mb-2" style="color:rgba(255,255,255,0.4);letter-spacing:0.18em;text-transform:uppercase">Контакты</p>
+        <p class="text-sm" style="color:rgba(255,255,255,0.8)">Поставки и консультации по ассортименту</p>
+        <p class="text-xs mt-6" style="color:rgba(255,255,255,0.3)">© 2026 Априко Лайн.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

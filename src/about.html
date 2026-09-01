@@ -11,36 +11,6 @@
 </head>
 <body class="min-h-screen" style="background:var(--background)">
 
-  <!-- ================= HEADER ================= -->
-  <header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 md:px-10" style="height:74px;background:transparent">
-    <div class="flex items-center justify-start min-w-0 pl-2">
-      <a href="index.html" class="flex items-center gap-3 transition-opacity hover:opacity-75" aria-label="Априко Лайн — на главную">
-        <img src="images/logo.png" alt="Априко Лайн" style="width:118px;height:40px;object-fit:contain;display:block;filter:drop-shadow(0 6px 12px rgba(42,92,40,0.12))">
-      </a>
-    </div>
-
-    <nav class="hidden md:flex items-center gap-2 px-2 py-1.5">
-      <a href="index.html" class="nav-link">Главная</a>
-      <a href="catalog.html" class="nav-link">Каталог</a>
-      <a href="about.html" class="nav-link is-active">О компании</a>
-      <a href="contact.html" class="nav-link">Контакты</a>
-    </nav>
-
-    <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Меню" aria-expanded="false">
-      <span class="burger-bar"></span>
-      <span class="burger-bar"></span>
-      <span class="burger-bar"></span>
-    </button>
-  </header>
-
-  <!-- ================= MOBILE MENU ================= -->
-  <div id="mobile-menu" class="hidden fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 md:hidden" style="background:var(--secondary);padding-top:60px">
-    <a href="index.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:#FFFFFF;font-style:italic">Главная</a>
-    <a href="catalog.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:#FFFFFF;font-style:italic">Каталог</a>
-    <a href="about.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:var(--accent);font-style:italic">О компании</a>
-    <a href="contact.html" class="font-display text-4xl transition-opacity hover:opacity-70" style="color:#FFFFFF;font-style:italic">Контакты</a>
-  </div>
-
   <!-- ================= MAIN ================= -->
   <main style="padding-top:60px">
 
@@ -144,30 +114,7 @@
 
   </main>
 
-  <!-- ================= FOOTER ================= -->
-  <footer style="background:var(--secondary)">
-    <div style="height:4px;background:var(--accent)"></div>
-    <div class="px-5 md:px-10 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
-      <div>
-        <p class="font-display text-2xl" style="color:#FFFFFF;font-weight:300;font-style:italic">Априко Лайн</p>
-        <p class="text-xs mt-2" style="color:rgba(255,255,255,0.55);letter-spacing:0.08em">Сухофрукты и орехи высшего качества</p>
-        <div class="mt-4 w-8 h-px" style="background:var(--primary)"></div>
-      </div>
-      <div class="flex flex-col gap-2">
-        <p class="text-xs mb-2" style="color:rgba(255,255,255,0.4);letter-spacing:0.18em;text-transform:uppercase">Навигация</p>
-        <a href="index.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">Главная</a>
-        <a href="catalog.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">Каталог</a>
-        <a href="about.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">О компании</a>
-        <a href="contact.html" class="text-xs text-left transition-opacity hover:opacity-60" style="color:rgba(255,255,255,0.75);letter-spacing:0.06em">Контакты</a>
-      </div>
-      <div>
-        <p class="text-xs mb-2" style="color:rgba(255,255,255,0.4);letter-spacing:0.18em;text-transform:uppercase">Контакты</p>
-        <p class="text-sm" style="color:rgba(255,255,255,0.8)">Поставки и консультации по ассортименту</p>
-        <p class="text-xs mt-6" style="color:rgba(255,255,255,0.3)">© 2026 Априко Лайн.</p>
-      </div>
-    </div>
-  </footer>
-
+  <script src="js/layout.js"></script>
   <script src="js/nav.js"></script>
 </body>
 </html>

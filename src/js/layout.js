@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderFooter();
   initSlidingNav();
   initMobileMenu();
+  initDownloadDropdown();
 });
 
 function renderHeader() {
@@ -40,10 +41,26 @@ function renderHeader() {
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </button>
 
-        <!-- Download Catalog Button -->
-        <a href="catalog.pdf" download class="icon-btn" title="Скачать каталог" aria-label="Скачать каталог">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-        </a>
+        <!-- DOWNLOAD BUTTON & POPOVER WRAPPER -->
+        <div class="relative" id="download-wrapper">
+          <button id="download-btn" class="icon-btn" title="Скачать документы" aria-label="Скачать документы" aria-expanded="false" aria-controls="download-dropdown">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          </button>
+
+          <!-- FLOATING DROPDOWN BOX (Under the download icon) -->
+          <div id="download-dropdown" class="absolute right-0 top-full mt-3 w-80 rounded-2xl p-4 opacity-0 pointer-events-none transform translate-y-2 transition-all duration-200 ease-out z-50" style="background:#FFFFFF; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(42,92,40,0.16);">
+            
+            <div class="flex items-center justify-between pb-3 mb-2" style="border-bottom: 1px solid var(--border);">
+              <span class="text-xs uppercase tracking-wider font-semibold" style="color:var(--secondary)">Файлы для скачивания</span>
+              <span id="docs-count-badge" class="text-[10px] px-2 py-0.5 rounded-full font-bold" style="background:var(--muted); color:var(--primary)">0</span>
+            </div>
+
+            <!-- DYNAMIC FILE LIST -->
+            <div id="download-files-list" class="flex flex-col gap-1.5 max-h-64 overflow-y-auto pr-1">
+              <!-- Rendered dynamically by initDownloadDropdown() -->
+            </div>
+          </div>
+        </div>
 
         <!-- Email Contact Button -->
         <a href="mailto:info@apricoline.ru" class="icon-btn" title="Написать нам" aria-label="Написать нам">
@@ -145,34 +162,25 @@ function renderFooter() {
   document.body.insertAdjacentHTML("beforeend", footerHTML);
 }
 
-/* Sliding Tab Animation Logic */
+function movePillTo(element) {
+  const pill = document.getElementById("nav-pill");
+  if (!element || !pill) return;
+  pill.style.opacity = "1";
+  pill.style.left = `${element.offsetLeft}px`;
+  pill.style.width = `${element.offsetWidth}px`;
+}
+
 function initSlidingNav() {
   const nav = document.getElementById("main-nav");
   if (!nav) return;
 
-  const pill = document.getElementById("nav-pill");
   const items = nav.querySelectorAll(".nav-item");
-
-  function movePillTo(element) {
-    if (!element || !pill) return;
-    pill.style.opacity = "1";
-    pill.style.left = `${element.offsetLeft}px`;
-    pill.style.width = `${element.offsetWidth}px`;
-  }
-
   const activeItem = nav.querySelector(".nav-item.is-active") || items[0];
 
-  // Set initial position after render frame
   requestAnimationFrame(() => movePillTo(activeItem));
 
   items.forEach((item) => {
     item.addEventListener("mouseenter", () => movePillTo(item));
-
-    item.addEventListener("click", () => {
-      items.forEach((i) => i.classList.remove("is-active"));
-      item.classList.add("is-active");
-      movePillTo(item);
-    });
   });
 
   nav.addEventListener("mouseleave", () => {
@@ -186,7 +194,27 @@ function initSlidingNav() {
   });
 }
 
-/* Mobile Side-Drawer Menu Toggle */
+// Function called by router.js on every route change
+window.updateNavActiveState = function (targetPath) {
+  const path = getCleanPath(targetPath);
+
+  const navItems = document.querySelectorAll(".nav-item");
+  let activeElement = null;
+
+  navItems.forEach((item) => {
+    const isMatch = item.getAttribute("data-path") === path;
+    item.classList.toggle("is-active", isMatch);
+    if (isMatch) activeElement = item;
+  });
+
+  if (activeElement) movePillTo(activeElement);
+
+  const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+  mobileLinks.forEach((link) => {
+    link.classList.toggle("is-active", link.getAttribute("data-path") === path);
+  });
+};
+
 function initMobileMenu() {
   const toggleBtn = document.getElementById("menu-toggle");
   const closeBtn = document.getElementById("menu-close");
@@ -202,16 +230,82 @@ function initMobileMenu() {
     document.body.style.overflow = "hidden";
   }
 
-  function closeMenu() {
+  window.closeMobileMenu = function () {
     mobileMenu.classList.add("translate-x-full");
     backdrop.classList.remove("opacity-100");
     setTimeout(() => {
       backdrop.classList.add("hidden");
       document.body.style.overflow = "";
     }, 300);
-  }
+  };
 
   toggleBtn.addEventListener("click", openMenu);
-  if (closeBtn) closeBtn.addEventListener("click", closeMenu);
-  backdrop.addEventListener("click", closeMenu);
+  if (closeBtn) closeBtn.addEventListener("click", window.closeMobileMenu);
+  backdrop.addEventListener("click", window.closeMobileMenu);
+}
+
+function initDownloadDropdown() {
+  const btn = document.getElementById("download-btn");
+  const dropdown = document.getElementById("download-dropdown");
+  const wrapper = document.getElementById("download-wrapper");
+  const listContainer = document.getElementById("download-files-list");
+  const countBadge = document.getElementById("docs-count-badge");
+
+  if (!btn || !dropdown || !listContainer) return;
+
+  const files = window.DOCS_LIST || [];
+  if (countBadge) countBadge.textContent = files.length;
+
+  // Render file links dynamically
+  if (files.length === 0) {
+    listContainer.innerHTML = `<p class="text-xs text-center py-4" style="color:var(--muted-foreground)">Нет доступных файлов</p>`;
+  } else {
+    listContainer.innerHTML = files.map(file => `
+      <a href="./docs/${file.filename}" download class="flex items-center justify-between p-2.5 rounded-xl transition-all hover:bg-[var(--muted)] group" style="border: 1px solid transparent;">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(196,18,48,0.08); color:var(--primary);">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V7.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 1H7a2 2 0 00-2 2v16a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="flex flex-col truncate">
+            <span class="text-xs font-medium truncate group-hover:text-[var(--primary)] transition-colors" style="color:var(--foreground);">${file.title}</span>
+            <span class="text-[10px]" style="color:var(--muted-foreground);">${file.size || ''}</span>
+          </div>
+        </div>
+        <div class="p-1.5 rounded-lg opacity-60 group-hover:opacity-100 group-hover:bg-[var(--primary)] group-hover:text-white transition-all ml-2 flex-shrink-0" style="color:var(--secondary)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  function openDropdown() {
+    dropdown.classList.remove("opacity-0", "pointer-events-none", "translate-y-2");
+    dropdown.classList.add("opacity-100", "pointer-events-auto", "translate-y-0");
+    btn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeDropdown() {
+    dropdown.classList.remove("opacity-100", "pointer-events-auto", "translate-y-0");
+    dropdown.classList.add("opacity-0", "pointer-events-none", "translate-y-2");
+    btn.setAttribute("aria-expanded", "false");
+  }
+
+  function toggleDropdown(e) {
+    e.stopPropagation();
+    const isOpen = btn.getAttribute("aria-expanded") === "true";
+    if (isOpen) {
+      closeDropdown();
+    } else {
+      openDropdown();
+    }
+  }
+
+  btn.addEventListener("click", toggleDropdown);
+
+  // Close when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!wrapper.contains(e.target)) {
+      closeDropdown();
+    }
+  });
 }

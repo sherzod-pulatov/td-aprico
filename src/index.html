@@ -15,42 +15,60 @@
   <main style="padding-top:60px">
 
     <!-- Hero -->
-    <section class="relative min-h-[92vh] grid grid-cols-1 md:grid-cols-[0.96fr_1.24fr]">
-      <div class="flex flex-col justify-between px-6 md:px-12 py-16 md:py-20" style="background:var(--background)">
-        <div>
-          <h1 class="font-display leading-none mt-2" style="font-size:clamp(3rem, 8vw, 7rem);font-weight:300;color:var(--foreground)">
-            Орехи, сухофрукты<br>
-            <em style="color:var(--primary);font-style:italic">и цукаты</em>
-          </h1>
-          <p class="mt-8 max-w-md text-base leading-relaxed" style="color:var(--muted-foreground);font-weight:300">
-            Торговый дом Априко Лайн продаёт оптом и в розницу весовые орехи, сухофрукты, цукаты и фруктово-ореховые смеси с контролем качества на каждом этапе.
-          </p>
-        </div>
+      <section class="relative min-h-[85vh] flex items-center px-6 md:px-12 py-12 md:py-16 overflow-hidden">
+    
+    <!-- Фоновое фото во весь блок -->
+    <img 
+      src="images/o-kompanii1.jpg" 
+      alt="Ассорти орехов и сухофруктов" 
+      class="absolute inset-0 w-full h-full object-cover object-center z-0" 
+      style="mix-blend-mode:multiply; opacity:0.88;"
+    >
+    <div class="absolute inset-0 pointer-events-none z-0" style="background:rgba(42,92,40,0.18)"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-1 z-20" style="background:var(--primary)"></div>
 
-        <div class="flex flex-col sm:flex-row gap-3 mt-10">
-          <a href="catalog.html" class="px-8 py-3.5 text-xs tracking-widest uppercase transition-all duration-200 hover:opacity-90 text-center" style="background:var(--primary);color:#FFFFFF;letter-spacing:0.15em;box-shadow:0 12px 24px rgba(196,18,48,0.2)">Каталог</a>
-          <a href="contact.html" class="px-8 py-3.5 text-xs tracking-widest uppercase transition-all duration-200 hover:opacity-90 text-center" style="background:transparent;color:var(--secondary);border:1.5px solid var(--secondary);letter-spacing:0.15em">Контакты</a>
-        </div>
-
-        <div class="mt-12 pt-0 grid grid-cols-3 gap-px" style="background:var(--border)">
-          <div class="p-4" style="background:var(--card)"><p class="font-display text-3xl" style="color:var(--primary);font-weight:400">60+</p><p class="text-xs mt-1" style="color:var(--muted-foreground);letter-spacing:0.06em">Наименований</p></div>
-          <div class="p-4" style="background:var(--card)"><p class="font-display text-3xl" style="color:var(--primary);font-weight:400">25+</p><p class="text-xs mt-1" style="color:var(--muted-foreground);letter-spacing:0.06em">Лет опыта</p></div>
-          <div class="p-4" style="background:var(--card)"><p class="font-display text-3xl" style="color:var(--primary);font-weight:400">100%</p><p class="text-xs mt-1" style="color:var(--muted-foreground);letter-spacing:0.06em">Натурально</p></div>
-        </div>
+    <!-- Компактная прямоугольная полупрозрачная рамка -->
+    <div 
+      class="relative z-10 max-w-lg p-6 md:p-8 rounded-xl border flex flex-col justify-between transition-all duration-300"
+      style="
+        background: rgba(255, 255, 255, 0.25); 
+        backdrop-filter: blur(16px); 
+        -webkit-backdrop-filter: blur(16px);
+        border-color: rgba(255, 255, 255, 0.45); 
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
+      "
+    >
+      <div>
+        <h1 class="font-display leading-tight" style="font-size:clamp(2.1rem, 4.5vw, 3.8rem);font-weight:300;color:var(--foreground)">
+          Орехи, сухофрукты<br>
+          <em style="color:var(--primary);font-style:italic">и цукаты</em>
+        </h1>
+        <p class="mt-4 text-xs md:text-sm leading-relaxed" style="color:#1A231A;font-weight:400">
+          Торговый дом Априко Лайн продаёт оптом и в розницу весовые орехи, сухофрукты, цукаты и фруктово-ореховые смеси с контролем качества на каждом этапе.
+        </p>
       </div>
 
-      <div class="relative hidden md:block" style="background:var(--muted)">
-        <img src="https://images.unsplash.com/photo-1663505305791-87f2248df4ae?w=900&h=1100&fit=crop&auto=format" alt="Ассорти орехов и сухофруктов" class="absolute inset-0 w-full h-full object-cover" style="mix-blend-mode:multiply;opacity:0.88">
-        <div class="absolute inset-0" style="background:rgba(42,92,40,0.12)"></div>
-        <div class="absolute bottom-0 left-0 right-0 h-1" style="background:var(--primary)"></div>
+      <!-- Кнопки -->
+      <div class="flex flex-col sm:flex-row gap-2.5 mt-6">
+        <a href="catalog.html" class="px-6 py-3 text-xs tracking-widest uppercase transition-all duration-200 hover:opacity-90 text-center rounded-lg" style="background:var(--primary);color:#FFFFFF;letter-spacing:0.14em;box-shadow:0 10px 20px rgba(196,18,48,0.22)">Каталог</a>
+        <a href="contact.html" class="px-6 py-3 text-xs tracking-widest uppercase transition-all duration-200 hover:opacity-90 text-center rounded-lg" style="background:rgba(255,255,255,0.35);color:var(--secondary);border:1.5px solid var(--secondary);letter-spacing:0.14em;backdrop-filter:blur(4px)">Контакты</a>
       </div>
-    </section>
+
+      <!-- Компактный блок статистики -->
+      <div class="mt-6 pt-0 grid grid-cols-3 gap-px rounded-lg overflow-hidden border" style="background:rgba(0,0,0,0.08);border-color:rgba(255,255,255,0.35)">
+        <div class="p-2.5 text-center" style="background:rgba(255,255,255,0.45);backdrop-filter:blur(8px)"><p class="font-display text-xl md:text-2xl" style="color:var(--primary);font-weight:500">60+</p><p class="text-[10px] mt-0.5" style="color:#2D372D;letter-spacing:0.05em;font-weight:500">Наименований</p></div>
+        <div class="p-2.5 text-center" style="background:rgba(255,255,255,0.45);backdrop-filter:blur(8px)"><p class="font-display text-xl md:text-2xl" style="color:var(--primary);font-weight:500">25+</p><p class="text-[10px] mt-0.5" style="color:#2D372D;letter-spacing:0.05em;font-weight:500">Лет опыта</p></div>
+        <div class="p-2.5 text-center" style="background:rgba(255,255,255,0.45);backdrop-filter:blur(8px)"><p class="font-display text-xl md:text-2xl" style="color:var(--primary);font-weight:500">100%</p><p class="text-[10px] mt-0.5" style="color:#2D372D;letter-spacing:0.05em;font-weight:500">Натурально</p></div>
+      </div>
+    </div>
+
+  </section>
 
     <!-- Marquee -->
     <div class="overflow-hidden py-3" style="background:var(--primary)">
       <div class="flex gap-6 items-center whitespace-nowrap marquee-track">
         <span class="text-xs tracking-widest uppercase flex-shrink-0" style="color:rgba(255,255,255,0.9);font-size:10px;letter-spacing:0.22em">Орехи<span style="margin:0 10px;opacity:.45">·</span></span>
-        <span class="text-xs tracking-widest uppercase flex-shrink-0" style="color:rgba(255,255,255,0.9);font-size:10px;letter-spacing:0.22em">Курага<span style="margin:0 10px;opacity:.45">·</span></span>
+        <span Сlass="text-xs tracking-widest uppercase flex-shrink-0" style="color:rgba(255,255,255,0.9);font-size:10px;letter-spacing:0.22em">Курага<span style="margin:0 10px;opacity:.45">·</span></span>
         <span class="text-xs tracking-widest uppercase flex-shrink-0" style="color:rgba(255,255,255,0.9);font-size:10px;letter-spacing:0.22em">Чернослив<span style="margin:0 10px;opacity:.45">·</span></span>
         <span class="text-xs tracking-widest uppercase flex-shrink-0" style="color:rgba(255,255,255,0.9);font-size:10px;letter-spacing:0.22em">Изюм<span style="margin:0 10px;opacity:.45">·</span></span>
         <span class="text-xs tracking-widest uppercase flex-shrink-0" style="color:rgba(255,255,255,0.9);font-size:10px;letter-spacing:0.22em">Цукаты<span style="margin:0 10px;opacity:.45">·</span></span>
@@ -73,27 +91,33 @@
     </div>
 
       <!-- Wheel + catalog panel -->
-      <section 
-        class="reveal px-6 md:px-12 py-16 md:py-24" 
-        style="
-          background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/background.png');
-          background-size: cover;
-          background-position: center;
-          background-repeat: no-repeat;
-        "
-      >
-        <div class="max-w-5xl mx-auto flex flex-col items-center gap-12 text-center">
+            <section class="relative px-6 md:px-12 py-16 md:py-24 overflow-hidden bg-gray-900">
           
-          <!-- 1. Колесо строго по центру -->
-          <div class="flex items-center justify-center w-full">
-            <div id="basket-wheel"></div>
-          </div>
+          <!-- Фоновое фото через img (загружается мгновенно) -->
+          <img 
+            src="images/background.png" 
+            alt="Фон" 
+            loading="eager"
+            fetchpriority="high"
+            class="absolute inset-0 w-full h-full object-cover object-center z-0"
+          >
+          <!-- Тёмная подложка (градиент) поверх фото -->
+          <div class="absolute inset-0 bg-black/40 z-0 pointer-events-none"></div>
 
+          <!-- Контент секции -->
+          <div class="relative z-10 max-w-5xl mx-auto flex flex-col items-center gap-12 text-center">
+            
+            <!-- 1. Колесо строго по центру -->
+            <div class="flex items-center justify-center w-full">
+              <div id="basket-wheel"></div>
+            </div>
+            
+          </div>
           <!-- 2. Блок-колонтитул снизу под колесом -->
           <div 
             class="w-full rounded-[32px] border p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6" 
             style="
-              background: rgba(245, 240, 231, 0.92); 
+              background: rgba(255, 255, 255, 0.5); 
               backdrop-filter: blur(8px); 
               border-color: rgba(42,92,40,0.12); 
               box-shadow: 0 18px 40px rgba(42,92,40,0.06);
@@ -140,21 +164,31 @@
         </div>
       </section>
     <!-- Quote -->
-    <section class="grid grid-cols-1 md:grid-cols-2" style="background:var(--secondary)">
-      <div class="md:col-span-2 h-1" style="background:var(--accent)"></div>
-      <div class="flex flex-col justify-center px-8 md:px-14 py-20">
-        <p class="font-display leading-tight" style="font-size:clamp(1.8rem, 4vw, 3.5rem);color:#FFFFFF;font-weight:300;font-style:italic">
-          "Природа делает своё дело медленно. Мы не мешаем."
-        </p>
-        <p class="mt-6 text-sm leading-loose" style="color:rgba(255,255,255,0.6);font-weight:300">
-          Никаких консервантов, красителей и ускорителей — только солнце, воздух и время.
-        </p>
-      </div>
-      <div class="relative" style="min-height:360px;background:#1A3C18">
-        <img src="https://images.unsplash.com/photo-1663505305206-3b813471a568?w=900&h=600&fit=crop&auto=format" alt="Ассортимент Априко Лайн" class="w-full h-full object-cover absolute inset-0" style="opacity:.55;mix-blend-mode:multiply">
-        <div class="absolute right-0 top-0 bottom-0 w-1.5" style="background:var(--primary)"></div>
-      </div>
-    </section>
+        <section class="relative min-h-[420px] md:min-h-[500px] flex items-center overflow-hidden" style="background:var(--secondary)">
+          <!-- Полоса сверху -->
+          <div class="absolute top-0 left-0 right-0 h-1 z-20" style="background:var(--accent)"></div>
+
+          <!-- Фоновое фото на всю ширину и высоту -->
+          <img 
+            src="images/priroda_delaet.jpeg" 
+            alt="Ассортимент Априко Лайн" 
+            class="absolute inset-0 w-full h-full object-cover object-center z-0" 
+            style="opacity:.45; mix-blend-mode:multiply;"
+          >
+
+          <!-- Декоративная линия справа -->
+          <div class="absolute right-0 top-0 bottom-0 w-1.5 z-20" style="background:var(--primary)"></div>
+
+          <!-- Текст поверх фото с левой стороны -->
+          <div class="relative z-10 max-w-2xl px-8 md:px-16 py-16 md:py-24">
+            <p class="font-display leading-tight" style="font-size:clamp(1.8rem, 4vw, 3.5rem);color:#FFFFFF;font-weight:300;font-style:italic">
+              "Природа делает своё дело медленно. Мы не мешаем."
+            </p>
+            <p class="mt-6 text-sm md:text-base leading-loose" style="color:rgba(255,255,255,0.85);font-weight:300;max-width:45ch">
+              Никаких консервантов, красителей и ускорителей — только солнце, воздух и время.
+            </p>
+          </div>
+        </section>
 
   </main>
 
